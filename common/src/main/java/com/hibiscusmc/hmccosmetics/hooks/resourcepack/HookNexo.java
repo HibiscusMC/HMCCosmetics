@@ -28,10 +28,7 @@ import team.unnamed.creative.item.tint.TintSource;
 import team.unnamed.creative.model.*;
 import team.unnamed.creative.texture.Texture;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 public class HookNexo implements Listener {
 
@@ -68,9 +65,10 @@ public class HookNexo implements Listener {
 
         for (Cosmetic cosmetic : HMCCosmeticsAPI.getAllCosmetics()) {
             ItemStack itemStack = cosmetic.getItem();
-            Key itemModelKey = itemStack.getData(DataComponentTypes.ITEM_MODEL);
-            if (itemModelKey == null) itemModelKey = itemStack.getType().key();
-            ItemModel cosmeticItemModel = ResourcePackUtilsKt.itemOrVanilla(resourcePack, itemModelKey).model();
+            Key itemModelKey = itemStack.getDataOrDefault(DataComponentTypes.ITEM_MODEL, itemStack.getType().key());
+            Item item = ResourcePackUtilsKt.itemOrVanilla(resourcePack, itemModelKey);
+            List<TintSource> tints = cosmetic.isDyeable() ? List.of(TintSource.dye(-1)) : Collections.emptyList();
+            ItemModel cosmeticItemModel = item != null ? item.model() : ItemModel.reference(itemModelKey, tints);
 
             // If the Item is using CustomModelData we try and fetch the ItemModel entry within
             // what is most likely a vanilla material Item linking to an ItemModel
