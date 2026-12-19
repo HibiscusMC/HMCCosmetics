@@ -192,7 +192,7 @@ public class Menu {
 
         Runnable openGuiTask = () -> {
             gui.open(viewer);
-            updateMenu(viewer, cosmeticHolder, gui); // fixes shading? I know I do this twice but it's easier than writing a whole new class to deal with this shit
+            if (Settings.getShadingType() == ShadingType.TEXT) updateMenu(viewer, cosmeticHolder, gui);
         };
 
         // API
