@@ -39,11 +39,7 @@ public abstract class CosmeticProvider {
      */
     public @NotNull Cosmetic createCosmetic(String id, ConfigurationNode config, CosmeticSlot slot) throws IllegalArgumentException {
         final var mapper = MAPPINGS.get(slot);
-        if(mapper == null) {
-            throw new IllegalArgumentException(
-                EXCEPTION_MESSAGE.formatted(slot)
-            );
-        }
+        if(mapper == null) throw new IllegalArgumentException(EXCEPTION_MESSAGE.formatted(slot));
 
         return mapper.apply(id, config);
     }

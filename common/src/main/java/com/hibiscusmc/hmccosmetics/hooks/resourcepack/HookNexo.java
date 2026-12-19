@@ -65,6 +65,8 @@ public class HookNexo implements Listener {
 
         for (Cosmetic cosmetic : HMCCosmeticsAPI.getAllCosmetics()) {
             ItemStack itemStack = cosmetic.getItem();
+            if (itemStack == null) continue;
+
             Key itemModelKey = itemStack.getDataOrDefault(DataComponentTypes.ITEM_MODEL, itemStack.getType().key());
             Item item = ResourcePackUtilsKt.itemOrVanilla(resourcePack, itemModelKey);
             List<TintSource> tints = cosmetic.isDyeable() ? List.of(TintSource.dye(-1)) : Collections.emptyList();

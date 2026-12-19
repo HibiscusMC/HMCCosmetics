@@ -46,9 +46,7 @@ public class CosmeticBackpackType extends Cosmetic implements CosmeticUpdateBeha
         if (user.isInWardrobe()) return;
 
         Entity entity = user.getEntity();
-        if(entity == null) {
-            return;
-        }
+        if (entity == null) return;
 
         Location entityLocation = entity.getLocation();
         Location loc = entityLocation.clone().add(0, 2, 0);

@@ -34,7 +34,8 @@ public abstract class Cosmetic {
             meta.setDisplayName(ChatColor.translateAlternateColorCodes('&', "&cUndefined Item Display"));
             meta.setLore(List.of(
                     ChatColor.translateAlternateColorCodes('&', "&cPlease check your configurations & console to"),
-                    ChatColor.translateAlternateColorCodes('&', "&censure there are no errors.")));
+                    ChatColor.translateAlternateColorCodes('&', "&censure there are no errors.")
+            ));
         }
         UNDEFINED_DISPLAY_ITEM_STACK.setItemMeta(meta);
     }
