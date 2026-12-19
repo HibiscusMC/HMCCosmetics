@@ -19,6 +19,7 @@ dependencies {
     compileOnly(libs.nexo)
     compileOnly(libs.bundles.betterhud)
     compileOnly(libs.bettercommand) // BetterHud's api signatures reference it
+    compileOnly(libs.mythichud)
     compileOnly(libs.worldguard) {
         exclude(group = "org.bukkit")
         exclude(group = "com.google.guava")

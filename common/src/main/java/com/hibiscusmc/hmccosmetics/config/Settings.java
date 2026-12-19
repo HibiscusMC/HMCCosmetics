@@ -74,7 +74,8 @@ public class Settings {
     private static final String SLOT_OPTIONS_PATH = "slot-options";
     private static final String BACKPACK_PREVENT_DARKNESS_PATH = "backpack-prevent-darkness";
     private static final String BETTER_HUD_PATH = "betterhud";
-    private static final String BETTER_HUD_HIDE_IN_WARDROBE_PATH = "wardrobe-hide";
+    private static final String HUD_HIDE_IN_WARDROBE_PATH = "wardrobe-hide";
+    private static final String MYTHIC_HUD_PATH = "mythichud";
     private static final String HOOK_HMCCOLOR_PATH = "hmccolor";
     private static final String HMCCOLOR_PREFER_DYE_MENU = "prefer-hmccolor-menu";
     private static final String PLAYER_SEARCH_IMPLEMENTATION = "player-search-implmentation";
@@ -180,6 +181,8 @@ public class Settings {
     private static boolean allPlayersHidden;
     @Getter
     private static boolean wardrobeHideHud;
+    @Getter
+    private static boolean wardrobeHideMythicHud;
     @Getter
     private static boolean vulcanIgnoreViolationInWardrobe;
     @Getter
@@ -293,7 +296,10 @@ public class Settings {
         nexoChangeReload = nexoSettings.node(HOOK_RELOAD_CHANGE_PATH).getBoolean(true);
 
         ConfigurationNode betterHudSettings = hookSettings.node(BETTER_HUD_PATH);
-        wardrobeHideHud = betterHudSettings.node(BETTER_HUD_HIDE_IN_WARDROBE_PATH).getBoolean(true);
+        wardrobeHideHud = betterHudSettings.node(HUD_HIDE_IN_WARDROBE_PATH).getBoolean(true);
+
+        ConfigurationNode mythicHudSettings = hookSettings.node(MYTHIC_HUD_PATH);
+        wardrobeHideMythicHud = mythicHudSettings.node(HUD_HIDE_IN_WARDROBE_PATH).getBoolean(true);
 
         ConfigurationNode hmccolorSettings = hookSettings.node(HOOK_HMCCOLOR_PATH);
         preferHMCColorDyeMenu = hmccolorSettings.node(HMCCOLOR_PREFER_DYE_MENU).getBoolean(false);

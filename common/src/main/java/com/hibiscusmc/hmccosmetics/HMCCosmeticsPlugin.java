@@ -17,6 +17,7 @@ import com.hibiscusmc.hmccosmetics.gui.special.impl.HMCColorDyeMenu;
 import com.hibiscusmc.hmccosmetics.gui.special.impl.InternalDyeMenu;
 import com.hibiscusmc.hmccosmetics.hooks.items.HookHMCCosmetics;
 import com.hibiscusmc.hmccosmetics.hooks.misc.HookBetterHud;
+import com.hibiscusmc.hmccosmetics.hooks.misc.HookMythicHud;
 import com.hibiscusmc.hmccosmetics.hooks.misc.HookVulcan;
 import com.hibiscusmc.hmccosmetics.hooks.placeholders.HMCPlaceholderExpansion;
 import com.hibiscusmc.hmccosmetics.hooks.resourcepack.HookNexo;
@@ -63,6 +64,7 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
         super(13873, 1879);
         new HookHMCCosmetics();
         new HookBetterHud();
+        new HookMythicHud();
         new HookVulcan();
     }
 

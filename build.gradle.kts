@@ -89,7 +89,7 @@ bukkit {
     authors = listOf("LoJoSho", "boy0000")
     depend = listOf("HibiscusCommons")
     softDepend = listOf(
-        "Nexo", "BetterHud", "ModelEngine", "Oraxen", "ItemsAdder", "Geary", "HMCColor", "WorldGuard",
+        "Nexo", "BetterHud", "MythicHUD", "ModelEngine", "Oraxen", "ItemsAdder", "Geary", "HMCColor", "WorldGuard",
         "MythicMobs", "PlaceholderAPI", "SuperVanish", "PremiumVanish", "LibsDisguises", "Denizen", "MMOItems", "Eco"
     )
 
