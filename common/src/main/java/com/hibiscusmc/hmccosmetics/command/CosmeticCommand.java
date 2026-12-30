@@ -1,7 +1,5 @@
 package com.hibiscusmc.hmccosmetics.command;
 
-import com.hibiscusmc.hmccolor.HMCColorConfig;
-import com.hibiscusmc.hmccolor.HMCColorContextKt;
 import com.hibiscusmc.hmccosmetics.HMCCosmeticsPlugin;
 import com.hibiscusmc.hmccosmetics.config.Settings;
 import com.hibiscusmc.hmccosmetics.config.section.Wardrobe;
@@ -14,12 +12,13 @@ import com.hibiscusmc.hmccosmetics.database.Database;
 import com.hibiscusmc.hmccosmetics.gui.Menu;
 import com.hibiscusmc.hmccosmetics.gui.Menus;
 import com.hibiscusmc.hmccosmetics.gui.special.DyeMenuProvider;
+import com.hibiscusmc.hmccosmetics.hooks.hmccolor.HMCColorHook;
+import com.hibiscusmc.hmccosmetics.hooks.hmccolor.HMCColorHooks;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUser;
 import com.hibiscusmc.hmccosmetics.user.CosmeticUsers;
 import com.hibiscusmc.hmccosmetics.util.MessagesUtil;
 import com.hibiscusmc.hmccosmetics.util.HMCCServerUtils;
 import me.lojosho.hibiscuscommons.HibiscusCommonsPlugin;
-import me.lojosho.hibiscuscommons.hooks.Hooks;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.tag.resolver.Placeholder;
 import net.kyori.adventure.text.minimessage.tag.resolver.TagResolver;
@@ -142,11 +141,9 @@ public class CosmeticCommand implements CommandExecutor {
                 if (args.length >= 4 && sender.hasPermission("hmccosmetics.cmd.apply.color")) {
                     // TODO: Add sub-color support somehow... (and make this neater)
                     String textColor = args[3];
-                    if (!textColor.contains("#") && Hooks.isActiveHook("HMCColor")) {
-                        HMCColorConfig.Colors colors = HMCColorContextKt.getHmcColor().getConfig().getColors().get(textColor);
-                        if (colors != null) {
-                            color = colors.getBaseColor().getColor();
-                        }
+                    HMCColorHook hmcColorHook = HMCColorHooks.getActiveHook();
+                    if (!textColor.contains("#") && hmcColorHook != null) {
+                        color = hmcColorHook.getNamedColor(textColor);
                     } else {
                         color = HMCCServerUtils.hex2Rgb(textColor);
                     }

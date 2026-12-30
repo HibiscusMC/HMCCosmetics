@@ -13,8 +13,9 @@ import com.hibiscusmc.hmccosmetics.database.Database;
 import com.hibiscusmc.hmccosmetics.gui.Menu;
 import com.hibiscusmc.hmccosmetics.gui.Menus;
 import com.hibiscusmc.hmccosmetics.gui.special.DyeMenuProvider;
-import com.hibiscusmc.hmccosmetics.gui.special.impl.HMCColorDyeMenu;
 import com.hibiscusmc.hmccosmetics.gui.special.impl.InternalDyeMenu;
+import com.hibiscusmc.hmccosmetics.hooks.hmccolor.HMCColorHook;
+import com.hibiscusmc.hmccosmetics.hooks.hmccolor.HMCColorHooks;
 import com.hibiscusmc.hmccosmetics.hooks.items.HookHMCCosmetics;
 import com.hibiscusmc.hmccosmetics.hooks.misc.HookBetterHud;
 import com.hibiscusmc.hmccosmetics.hooks.misc.HookMythicHud;
@@ -35,7 +36,6 @@ import me.lojosho.hibiscuscommons.HibiscusCommonsPlugin;
 import me.lojosho.hibiscuscommons.HibiscusPlugin;
 import me.lojosho.hibiscuscommons.config.serializer.ItemSerializer;
 import me.lojosho.hibiscuscommons.config.serializer.LocationSerializer;
-import me.lojosho.hibiscuscommons.hooks.Hooks;
 import me.lojosho.shaded.configupdater.common.config.CommentedConfiguration;
 import me.lojosho.shaded.configurate.CommentedConfigurationNode;
 import me.lojosho.shaded.configurate.ConfigurateException;
@@ -145,8 +145,9 @@ public final class HMCCosmeticsPlugin extends HibiscusPlugin {
 
         // HMCColor
         try {
-            if (Settings.isPreferHMCColorDyeMenu() && Hooks.isActiveHook("HMCColor")) {
-                DyeMenuProvider.setDyeMenuProvider(new HMCColorDyeMenu());
+            HMCColorHook hmcColorHook = HMCColorHooks.getActiveHook();
+            if (Settings.isPreferHMCColorDyeMenu() && hmcColorHook != null) {
+                DyeMenuProvider.setDyeMenuProvider(hmcColorHook.createDyeMenu());
             } else {
                 DyeMenuProvider.setDyeMenuProvider(new InternalDyeMenu());
             }
