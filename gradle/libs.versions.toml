@@ -1,7 +1,8 @@
 [versions]
 java = "21"
+jdk = "25"
 paper = "1.21.4-R0.1-SNAPSHOT"
-lombok = "1.18.36"
+lombok = "1.18.42"
 betterhud = "1.12"
 
 [libraries]
@@ -10,6 +11,7 @@ annotations = { module = "org.jetbrains:annotations", version = "24.1.0" }
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombok" }
 commons-io = { module = "commons-io:commons-io", version = "2.17.0" } # The version Minecraft 1.21.4 ships
 
+hmccolor = { module = "com.hibiscusmc.hmccolor:HMCColor", version = "3.0.0.dev.318405e" }
 hibiscuscommons = { module = "me.lojosho:HibiscusCommons", version = "0.9.3" }
 triumph-gui = { module = "dev.triumphteam:triumph-gui", version = "3.2.0-SNAPSHOT" }
 

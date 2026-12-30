@@ -11,17 +11,20 @@ plugins {
 group = "com.hibiscusmc"
 version = "2.9.3"
 
-val javaVersion = JavaLanguageVersion.of(libs.versions.java.get())
+// HMCColor 3 is compiled for Java 25, so javac needs that JDK to read it while the plugin still targets Java 21
+val jdkVersion = JavaLanguageVersion.of(libs.versions.jdk.get())
+val javaRelease = libs.versions.java.get().toInt()
 
 allprojects {
     apply(plugin = "java-library")
 
     java {
-        toolchain.languageVersion = javaVersion
+        toolchain.languageVersion = jdkVersion
     }
 
     tasks.withType<JavaCompile>().configureEach {
         options.encoding = Charsets.UTF_8.name()
+        options.release = javaRelease
     }
 
     tasks.withType<ProcessResources>().configureEach {

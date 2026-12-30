@@ -14,6 +14,7 @@ dependencies {
     compileOnly(libs.annotations)
     compileOnly(libs.commons.io) // Shipped by the server, not by us
     compileOnly(libs.hibiscuscommons)
+    compileOnly(libs.hmccolor) // 3.x, the 2.x api comes from lib
     compileOnly(libs.placeholderapi)
     compileOnly(libs.modelengine)
     compileOnly(libs.nexo)

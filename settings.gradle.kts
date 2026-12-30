@@ -18,6 +18,7 @@ dependencyResolutionManagement {
 
         maven("https://repo.papermc.io/repository/maven-public/") // Paper
         maven("https://repo.hibiscusmc.com/releases") // HibiscusCommons
+        maven("https://repo.hibiscusmc.com/snapshots") // HMCColor dev builds
         maven("https://repo.triumphteam.dev/snapshots") // Triumph GUI
         maven("https://repo.extendedclip.com/content/repositories/placeholderapi/") // PlaceholderAPI
         maven("https://maven.enginehub.org/repo/") // WorldGuard
